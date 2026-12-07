@@ -325,6 +325,20 @@
       "updatedAt": "2026-11-28T06:12:43.788Z"
     },
     {
+      "id": "req_1007",
+      "customerId": "usr_cust_2",
+      "serviceId": "svc_tile_fitter",
+      "areaId": "area_jalalabad",
+      "address": "Flat 4B, Surma View, Subidbazar, Sylhet",
+      "problem": "Six cracked bathroom floor tiles need replacing and the grout around the shower area is coming loose.",
+      "preferredDateTime": "2026-11-26 10:00",
+      "status": "Paid",
+      "price": 1600,
+      "workerId": "usr_work_2",
+      "createdAt": "2026-11-25T06:12:43.788Z",
+      "updatedAt": "2026-11-26T06:12:43.788Z"
+    },
+    {
       "id": "req_b1d4e0524e",
       "customerId": "usr_b02a916fc6",
       "serviceId": "svc_plumber",
@@ -379,6 +393,18 @@
       "status": "Paid",
       "createdAt": "2026-11-28T01:24:43.788Z",
       "confirmedAt": "2026-11-28T06:12:43.788Z"
+    },
+    {
+      "id": "pay_1007",
+      "requestId": "req_1007",
+      "customerId": "usr_cust_2",
+      "amount": 1600,
+      "method": "bKash",
+      "trxId": "BKH615204QM",
+      "senderNumber": "01711000002",
+      "status": "Paid",
+      "createdAt": "2026-11-26T01:24:43.788Z",
+      "confirmedAt": "2026-11-26T06:12:43.788Z"
     }
   ],
   "reviews": [
@@ -390,6 +416,15 @@
       "rating": 5,
       "comment": "Arrived right on schedule in Amberkhana, neat wiring work, and exact fixed price with no surprises.",
       "createdAt": "2026-11-28T11:00:43.788Z"
+    },
+    {
+      "id": "rev_1007",
+      "requestId": "req_1007",
+      "customerId": "usr_cust_2",
+      "workerId": "usr_work_2",
+      "rating": 5,
+      "comment": "Rafiqul replaced the cracked bathroom tiles in one visit, matched the colour well and left the place clean.",
+      "createdAt": "2026-11-26T11:00:43.788Z"
     }
   ],
   "smsLogs": [
