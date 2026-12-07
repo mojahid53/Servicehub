@@ -1,6 +1,5 @@
 {
-  "adminPinClaimed": true,
-  "companyPaymentNumber": "01789463474",
+  "adminPinClaimed": false,
   "users": [
     {
       "id": "usr_admin",
@@ -187,6 +186,11 @@
       "id": "svc_plumber",
       "nameEn": "Plumber",
       "nameBn": "প্লাম্বার"
+    },
+    {
+      "id": "svc_glass_installer",
+      "nameEn": "Glass Installer",
+      "nameBn": "কাচ মিস্ত্রি"
     }
   ],
   "areas": [
@@ -350,7 +354,6 @@
       "price": 2000,
       "workerId": "usr_51aee1ece5",
       "workerCompleted": true,
-      "workerCompletedAt": "2026-12-07T18:48:08.121Z",
       "createdAt": "2026-12-04T14:28:37.261Z",
       "updatedAt": "2026-12-07T18:48:08.121Z"
     },
@@ -361,7 +364,6 @@
       "areaId": "area_kotwali",
       "address": "mah,sust",
       "problem": "hgffegff",
-      "issuePhoto": "issue_2b9aab9589fc9d88.jpg",
       "preferredDateTime": "2026-12-09T03:43",
       "status": "Assigned",
       "price": 1200,
@@ -453,104 +455,5 @@
       "sentAt": "2026-12-02T06:12:43.788Z"
     }
   ],
-  "adminLogs": [
-    {
-      "id": "act_65201e6c85",
-      "category": "request",
-      "action": "Assigned Technician",
-      "detail": "Request #req_e49897ec36 assigned to Sohel Ahmed (01811000003).",
-      "createdAt": "2026-12-07T18:44:12.827Z"
-    },
-    {
-      "id": "act_e852ce504b",
-      "category": "request",
-      "action": "Assigned Technician",
-      "detail": "Request #req_b1d4e0524e assigned to asif (01300560790).",
-      "createdAt": "2026-12-07T18:43:52.957Z"
-    },
-    {
-      "id": "act_341dc15be0",
-      "category": "worker",
-      "action": "Approved Worker NID",
-      "detail": "asif (01300560790) approved for active dispatch.",
-      "createdAt": "2026-12-07T18:43:28.919Z"
-    },
-    {
-      "id": "act_3d0eb925f8",
-      "category": "request",
-      "action": "Set Final Price",
-      "detail": "Request #req_e49897ec36 priced at BDT 1200.",
-      "createdAt": "2026-12-07T18:41:21.328Z"
-    },
-    {
-      "id": "act_e0b8ebcda6",
-      "category": "request",
-      "action": "Assigned Technician",
-      "detail": "Request #req_1003 assigned to Rafiqul Islam (01811000002).",
-      "createdAt": "2026-12-07T18:38:32.024Z"
-    },
-    {
-      "id": "act_f2e26d4e86",
-      "category": "request",
-      "action": "Set Final Price",
-      "detail": "Request #req_1001 priced at BDT 1000.",
-      "createdAt": "2026-12-07T18:38:19.665Z"
-    },
-    {
-      "id": "act_442c220dd4",
-      "category": "worker",
-      "action": "Updated Worker Availability",
-      "detail": "Kamrul Hasan marked Available.",
-      "createdAt": "2026-12-07T18:37:56.837Z"
-    },
-    {
-      "id": "act_dcfb2d0817",
-      "category": "worker",
-      "action": "Updated Worker Availability",
-      "detail": "Kamrul Hasan marked Busy.",
-      "createdAt": "2026-12-07T18:37:51.564Z"
-    },
-    {
-      "id": "act_d5605a7eae",
-      "category": "worker",
-      "action": "Approved Worker NID",
-      "detail": "Sohel Ahmed (01811000003) approved for active dispatch.",
-      "createdAt": "2026-12-07T18:37:43.679Z"
-    },
-    {
-      "id": "act_508483e06a",
-      "category": "settings",
-      "action": "Updated Payment Number",
-      "detail": "Company bKash/Nagad number set to 01789463474.",
-      "createdAt": "2026-12-04T14:30:27.775Z"
-    },
-    {
-      "id": "act_8ddbdeef43",
-      "category": "settings",
-      "action": "Updated Payment Number",
-      "detail": "Company bKash/Nagad number set to 01789463474.",
-      "createdAt": "2026-12-04T14:30:13.828Z"
-    },
-    {
-      "id": "act_207bab2231",
-      "category": "settings",
-      "action": "Updated Payment Number",
-      "detail": "Company bKash/Nagad number set to 01789463474.",
-      "createdAt": "2026-12-04T14:30:11.742Z"
-    },
-    {
-      "id": "act_8d2655e2ae",
-      "category": "settings",
-      "action": "Updated Payment Number",
-      "detail": "Company bKash/Nagad number set to 01789463474.",
-      "createdAt": "2026-12-04T14:30:08.166Z"
-    },
-    {
-      "id": "act_23f400ef93",
-      "category": "request",
-      "action": "Set Final Price",
-      "detail": "Request #req_b1d4e0524e priced at BDT 2000.",
-      "createdAt": "2026-12-04T14:29:20.640Z"
-    }
-  ]
+  "adminLogs": []
 }
