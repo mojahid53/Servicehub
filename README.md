@@ -72,10 +72,10 @@ The site works in **English and Bangla**.
 ```powershell
 git clone https://github.com/mojahid53/Servicehub.git
 cd Servicehub
-npm install --legacy-peer-deps
+npm install
 ```
 
-`node_modules/` is not stored in the repository, so this step is needed once after cloning. The `--legacy-peer-deps` flag is required: without it npm stops on an esbuild version conflict. After this, Node.js is no longer needed to build or run the site.
+`node_modules/` is not stored in the repository, so this step is needed once after cloning. After this, Node.js is no longer needed to build or run the site.
 
 **2. Build and start** from the project folder in PowerShell:
 
