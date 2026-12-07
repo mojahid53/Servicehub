@@ -1,0 +1,569 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .lang-bn {
+    font-family: "Hind Siliguri", "DM Sans", system-ui, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes adminFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-fade-in {
+  animation: adminFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes reviewCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.review-card-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.review-card-visible {
+  animation: reviewCardFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.review-delay-0 { animation-delay: 0ms; }
+.review-delay-1 { animation-delay: 65ms; }
+.review-delay-2 { animation-delay: 130ms; }
+.review-delay-3 { animation-delay: 195ms; }
+.review-delay-4 { animation-delay: 260ms; }
+.review-delay-5 { animation-delay: 325ms; }
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop-in {
+  animation: modalBackdropIn 160ms ease-out both;
+}
+
+.modal-panel-in {
+  animation: modalPanelIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Corporate Admin Operations Desk Styling & Motion Choreography */
+.admin-corporate-shell {
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 13px;
+  color: #0F172A;
+  background-color: #F1F4F9;
+}
+
+.admin-corporate-shell h1,
+.admin-corporate-shell h2,
+.admin-corporate-shell h3 {
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.admin-corp-card {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-corp-card:hover {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 16px 34px rgba(15, 23, 42, 0.09);
+}
+
+.admin-nav-item {
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.admin-nav-item::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 6px;
+  bottom: 6px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background-color: #2563EB;
+  opacity: 0;
+  transform: scaleY(0.5);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-nav-item:hover {
+  transform: translateX(5px);
+}
+
+.admin-nav-item:hover::before,
+.admin-nav-item-active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.admin-kpi-card {
+  background-color: #FFFFFF;
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px rgba(15, 23, 42, 0.06);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), 0 18px 36px rgba(15, 23, 42, 0.11);
+}
+
+.admin-kpi-icon {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-kpi-card:hover .admin-kpi-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.admin-filter-tab {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.admin-filter-tab:hover {
+  transform: translateY(-2px);
+  background-color: #EAF1FF;
+  color: #1D4ED8;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+}
+
+.admin-filter-tab-active:hover {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+.admin-queue-row,
+.admin-timeline-item {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease;
+}
+
+.admin-queue-row:hover,
+.admin-timeline-item:hover {
+  transform: translateX(4px);
+  background-color: #F7FAFF;
+}
+
+.admin-row-avatar {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-queue-row:hover .admin-row-avatar,
+.admin-timeline-item:hover .admin-row-avatar {
+  transform: scale(1.07);
+}
+
+.admin-btn {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.admin-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+
+.admin-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Commercial Public Homepage Styling & 0.25s Hover Choreography */
+.home-commercial-shell {
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-size: 14px;
+  color: #0B1F4D;
+}
+
+.home-commercial-shell.lang-bn,
+.lang-bn .home-commercial-shell {
+  font-family: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.home-heading {
+  font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.home-hero-job-card {
+  box-shadow: 0 18px 44px rgba(7, 20, 51, 0.28), 0 4px 12px rgba(7, 20, 51, 0.14);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-hero-visual:hover .home-hero-job-card {
+  transform: translateY(-7px) rotate(-1.2deg);
+  box-shadow: 0 26px 56px rgba(7, 20, 51, 0.38), 0 6px 16px rgba(7, 20, 51, 0.18);
+}
+
+.home-hero-badge {
+  box-shadow: 0 12px 28px rgba(7, 20, 51, 0.22);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-hero-visual:hover .home-hero-badge {
+  transform: translateY(-3px);
+}
+
+.home-stat-card {
+  box-shadow: 0 2px 6px rgba(11, 31, 77, 0.05), 0 14px 32px rgba(11, 31, 77, 0.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(11, 31, 77, 0.09), 0 22px 42px rgba(11, 31, 77, 0.14);
+}
+
+.home-stat-icon {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-stat-card:hover .home-stat-icon {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+.home-portal-card {
+  box-shadow: 0 2px 6px rgba(11, 31, 77, 0.04), 0 12px 28px rgba(11, 31, 77, 0.06);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+.home-portal-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 24px rgba(11, 31, 77, 0.08), 0 26px 48px rgba(11, 31, 77, 0.13);
+}
+
+.home-portal-amber:hover {
+  border-color: #F59E0B;
+}
+
+.home-portal-teal:hover {
+  border-color: #0D9488;
+}
+
+.home-portal-navy:hover {
+  border-color: #0B1F4D;
+}
+
+.home-portal-icon {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-portal-card:hover .home-portal-icon {
+  transform: scale(1.09) rotate(-5deg);
+}
+
+.home-guarantee-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #F8FAFE;
+  border: 1px solid #E1E8F6;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-guarantee-card:hover {
+  transform: translateY(-10px);
+  background-color: #FFFFFF;
+  border-color: #0B1F4D;
+  box-shadow: 0 10px 24px rgba(11, 31, 77, 0.09), 0 24px 48px rgba(11, 31, 77, 0.14);
+}
+
+.home-guarantee-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background-color: #FFC72C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-guarantee-card:hover .home-guarantee-bar {
+  transform: scaleX(1);
+}
+
+.home-guarantee-num {
+  color: #E3EBF9;
+  transition: color 0.25s ease;
+}
+
+.home-guarantee-card:hover .home-guarantee-num {
+  color: #FFC72C;
+}
+
+.home-guarantee-icon {
+  background-color: #FFF6D6;
+  color: #D97706;
+  transition: background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-guarantee-card:hover .home-guarantee-icon {
+  background-color: #0B1F4D;
+  color: #FFC72C;
+  transform: scale(1.07) rotate(-5deg);
+}
+
+.home-trade-card,
+.home-step-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 1px solid #E1E8F6;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-trade-card:hover,
+.home-step-card:hover {
+  transform: translateY(-10px);
+  background-color: #FFFFFF;
+  border-color: #0B1F4D;
+  box-shadow: 0 10px 24px rgba(11, 31, 77, 0.09), 0 24px 48px rgba(11, 31, 77, 0.14);
+}
+
+.home-hover-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background-color: #FFC72C;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-trade-card:hover .home-hover-bar,
+.home-step-card:hover .home-hover-bar {
+  transform: scaleX(1);
+}
+
+.home-trade-icon {
+  background-color: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  color: #0D9488;
+  transition: background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-trade-card:hover .home-trade-icon {
+  background-color: #0B1F4D;
+  border-color: #0B1F4D;
+  color: #FFC72C;
+  transform: scale(1.07) rotate(-5deg);
+}
+
+.home-trade-num,
+.home-step-num {
+  color: #CBD5E1;
+  transition: color 0.25s ease;
+}
+
+.home-trade-card:hover .home-trade-num,
+.home-step-card:hover .home-step-num {
+  color: #FFC72C;
+}
+
+.home-trade-arrow {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-trade-card:hover .home-trade-arrow {
+  transform: translateX(4px);
+}
+
+.home-cta-btn {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+.home-cta-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(7, 20, 51, 0.18);
+}
+
+.home-cta-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.sylhet-banner-shell {
+  transition: border-color 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sylhet-banner-shell:hover {
+  border-color: rgba(255, 199, 44, 0.42);
+  box-shadow: 0 24px 56px rgba(4, 12, 30, 0.48), 0 8px 20px rgba(4, 12, 30, 0.28);
+}
+
+.sylhet-banner-track {
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sylhet-banner-track-instant {
+  transition: none !important;
+}
+
+.sylhet-banner-img {
+  transition: transform 1150ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 750ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter;
+}
+
+.sylhet-banner-shell:hover .sylhet-banner-img {
+  transform: scale(1.038);
+  filter: brightness(1.04) saturate(1.04);
+}
+
+.sylhet-banner-caption {
+  animation: sylhetCaptionFade 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sylhetCaptionFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-fade-in,
+  .review-card-visible,
+  .modal-backdrop-in,
+  .modal-panel-in,
+  .sylhet-banner-caption {
+    animation: none;
+  }
+
+  .review-card-hidden {
+    opacity: 1;
+    transform: none;
+  }
+
+  .admin-corp-card,
+  .admin-nav-item,
+  .admin-nav-item::before,
+  .admin-kpi-card,
+  .admin-kpi-icon,
+  .admin-filter-tab,
+  .admin-queue-row,
+  .admin-timeline-item,
+  .admin-row-avatar,
+  .admin-btn,
+  .home-hero-job-card,
+  .home-hero-badge,
+  .home-stat-card,
+  .home-stat-icon,
+  .home-portal-card,
+  .home-portal-icon,
+  .home-guarantee-card,
+  .home-guarantee-bar,
+  .home-guarantee-num,
+  .home-guarantee-icon,
+  .home-trade-card,
+  .home-step-card,
+  .home-hover-bar,
+  .home-trade-icon,
+  .home-trade-num,
+  .home-step-num,
+  .home-trade-arrow,
+  .home-cta-btn,
+  .sylhet-banner-shell,
+  .sylhet-banner-track,
+  .sylhet-banner-img {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+
+

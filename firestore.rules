@@ -1,0 +1,471 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== PRIMITIVES ====================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Zero-DB-read bootstrapped owner admin check (safe in allow list)
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'mojahidul3474@gmail.com';
+    }
+
+    // Full admin check for single-doc operations (bootstrapped owner OR /admins registry)
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalBoundedString(data, field, minLen, maxLen) {
+      return !(field in data) || isBoundedString(data[field], minLen, maxLen);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidService(data) {
+      return data.keys().hasAll(['id', 'nameEn', 'nameBn', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'nameEn', 'nameBn', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.nameEn, 2, 120) &&
+        isBoundedString(data.nameBn, 1, 120) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidArea(data) {
+      return data.keys().hasAll(['id', 'nameEn', 'nameBn', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'nameEn', 'nameBn', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.nameEn, 2, 120) &&
+        isBoundedString(data.nameBn, 1, 120) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidPublicReview(data) {
+      return data.keys().hasAll([
+          'id', 'requestId', 'customerId', 'workerId',
+          'customerName', 'workerName', 'serviceNameEn', 'serviceNameBn',
+          'areaNameEn', 'areaNameBn', 'rating', 'comment',
+          'authorUid', 'createdAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'requestId', 'customerId', 'workerId',
+          'customerName', 'workerName', 'serviceNameEn', 'serviceNameBn',
+          'areaNameEn', 'areaNameBn', 'rating', 'comment',
+          'authorUid', 'createdAtIso', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.requestId) &&
+        isValidId(data.customerId) &&
+        isValidId(data.workerId) &&
+        isBoundedString(data.customerName, 1, 100) &&
+        isBoundedString(data.workerName, 1, 100) &&
+        isBoundedString(data.serviceNameEn, 1, 120) &&
+        isBoundedString(data.serviceNameBn, 1, 120) &&
+        isBoundedString(data.areaNameEn, 1, 120) &&
+        isBoundedString(data.areaNameBn, 1, 120) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isBoundedString(data.comment, 1, 1000) &&
+        isBoundedString(data.authorUid, 1, 128) &&
+        isBoundedString(data.createdAtIso, 1, 40) &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidPlatformSetting(data) {
+      return data.keys().hasAll(['companyPaymentNumber', 'verifiedWorkers', 'completedJobs', 'updatedByUid', 'updatedAt']) &&
+        data.keys().hasOnly(['companyPaymentNumber', 'verifiedWorkers', 'completedJobs', 'updatedByUid', 'updatedAt']) &&
+        isBoundedString(data.companyPaymentNumber, 7, 25) &&
+        data.verifiedWorkers is int && data.verifiedWorkers >= 0 && data.verifiedWorkers <= 100000 &&
+        data.completedJobs is int && data.completedJobs >= 0 && data.completedJobs <= 1000000 &&
+        data.updatedByUid == request.auth.uid &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidSkillsList(data) {
+      return !('skills' in data) || (
+        data.skills is list &&
+        data.skills.size() <= 20 &&
+        (data.skills.size() == 0 || (data.skills[0] is string && data.skills[0].size() <= 80))
+      );
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'role', 'name', 'phone', 'address', 'blocked', 'createdAtIso', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'role', 'name', 'phone', 'address', 'blocked', 'createdAtIso',
+          'areaId', 'nidNumber', 'nidPhoto', 'profilePhoto', 'skills',
+          'experienceYears', 'workHistory', 'approvalStatus', 'available', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isBoundedString(data.ownerUid, 1, 128) &&
+        data.role in ['customer', 'worker', 'admin'] &&
+        isBoundedString(data.name, 1, 120) &&
+        isBoundedString(data.phone, 1, 30) &&
+        isBoundedString(data.address, 0, 300) &&
+        data.blocked is bool &&
+        isBoundedString(data.createdAtIso, 1, 40) &&
+        isOptionalBoundedString(data, 'areaId', 0, 80) &&
+        isOptionalBoundedString(data, 'nidNumber', 0, 30) &&
+        isOptionalBoundedString(data, 'nidPhoto', 0, 200) &&
+        isOptionalBoundedString(data, 'profilePhoto', 0, 200) &&
+        isValidSkillsList(data) &&
+        (!('experienceYears' in data) || (data.experienceYears is int && data.experienceYears >= 0 && data.experienceYears <= 80)) &&
+        isOptionalBoundedString(data, 'workHistory', 0, 1000) &&
+        (!('approvalStatus' in data) || data.approvalStatus in ['pending', 'approved', 'rejected']) &&
+        isOptionalBool(data, 'available') &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidServiceRequest(data) {
+      return data.keys().hasAll([
+          'id', 'customerId', 'customerUid', 'serviceId', 'areaId',
+          'address', 'problem', 'preferredDateTime', 'status', 'price',
+          'createdAtIso', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'customerId', 'customerUid', 'serviceId', 'areaId',
+          'address', 'problem', 'issuePhoto', 'preferredDateTime', 'status', 'price',
+          'rejectReason', 'workerId', 'workerUid',
+          'workerCompleted', 'workerCompletedAt',
+          'customerCompleted', 'customerCompletedAt',
+          'createdAtIso', 'updatedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.customerId) &&
+        isBoundedString(data.customerUid, 0, 128) &&
+        isValidId(data.serviceId) &&
+        isValidId(data.areaId) &&
+        isBoundedString(data.address, 1, 300) &&
+        isBoundedString(data.problem, 1, 2000) &&
+        isOptionalBoundedString(data, 'issuePhoto', 0, 200) &&
+        isBoundedString(data.preferredDateTime, 1, 60) &&
+        data.status in ['Pending', 'Priced', 'Confirmed', 'Assigned', 'In Progress', 'Completed', 'Paid', 'Rejected', 'Cancelled'] &&
+        data.price is number && data.price >= 0 && data.price <= 10000000 &&
+        isOptionalBoundedString(data, 'rejectReason', 0, 500) &&
+        isOptionalBoundedString(data, 'workerId', 0, 80) &&
+        isOptionalBoundedString(data, 'workerUid', 0, 128) &&
+        isOptionalBool(data, 'workerCompleted') &&
+        isOptionalBoundedString(data, 'workerCompletedAt', 0, 40) &&
+        isOptionalBool(data, 'customerCompleted') &&
+        isOptionalBoundedString(data, 'customerCompletedAt', 0, 40) &&
+        isBoundedString(data.createdAtIso, 1, 40) &&
+        isBoundedString(data.updatedAtIso, 1, 40) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidCustomerStateTransition() {
+      return (existing().status == 'Priced' && incoming().status == 'Confirmed') ||
+        (existing().status in ['Pending', 'Priced'] && incoming().status == 'Cancelled') ||
+        (
+          existing().status == 'In Progress' &&
+          incoming().customerCompleted == true &&
+          (
+            (incoming().status == 'In Progress' && (!('workerCompleted' in existing()) || existing().workerCompleted == false)) ||
+            (incoming().status == 'Completed' && 'workerCompleted' in existing() && existing().workerCompleted == true)
+          )
+        );
+    }
+
+    function isValidWorkerStateTransition() {
+      return (existing().status == 'Assigned' && incoming().status == 'In Progress') ||
+        (
+          existing().status == 'In Progress' &&
+          incoming().workerCompleted == true &&
+          (
+            (incoming().status == 'In Progress' && (!('customerCompleted' in existing()) || existing().customerCompleted == false)) ||
+            (incoming().status == 'Completed' && 'customerCompleted' in existing() && existing().customerCompleted == true)
+          )
+        );
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll([
+          'id', 'requestId', 'customerId', 'customerUid',
+          'amount', 'method', 'trxId', 'senderNumber', 'status',
+          'createdAtIso', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'requestId', 'customerId', 'customerUid',
+          'amount', 'method', 'trxId', 'senderNumber', 'status',
+          'createdAtIso', 'confirmedAtIso', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.requestId) &&
+        isValidId(data.customerId) &&
+        isBoundedString(data.customerUid, 0, 128) &&
+        data.amount is number && data.amount >= 0 && data.amount <= 10000000 &&
+        data.method in ['Cash', 'bKash', 'Nagad'] &&
+        isBoundedString(data.trxId, 0, 100) &&
+        isBoundedString(data.senderNumber, 0, 30) &&
+        data.status in ['Awaiting confirmation', 'Paid'] &&
+        isBoundedString(data.createdAtIso, 1, 40) &&
+        isOptionalBoundedString(data, 'confirmedAtIso', 0, 40) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidAdminLog(data) {
+      return data.keys().hasAll(['id', 'category', 'action', 'detail', 'createdAtIso', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'category', 'action', 'detail', 'createdAtIso', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.category in ['worker', 'request', 'payment', 'user', 'catalog', 'settings'] &&
+        isBoundedString(data.action, 1, 150) &&
+        isBoundedString(data.detail, 1, 600) &&
+        isBoundedString(data.createdAtIso, 1, 40) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidSmsLog(data) {
+      return data.keys().hasAll(['id', 'phone', 'message', 'sentAtIso', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'phone', 'message', 'sentAtIso', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.phone, 1, 30) &&
+        isBoundedString(data.message, 1, 600) &&
+        isBoundedString(data.sentAtIso, 1, 40) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['email', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'createdAt']) &&
+        isBoundedString(data.email, 3, 120) &&
+        data.createdAt == request.time;
+    }
+
+    // ==================== COLLECTION RULES ====================
+
+    // 1. Public Service Catalog (Zero PII)
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(serviceId) && isValidService(incoming()) && incoming().id == serviceId && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(serviceId) && isValidService(incoming()) && incoming().id == existing().id && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(serviceId) && isAdmin();
+    }
+
+    // 2. Public Sylhet Coverage Areas (Zero PII)
+    match /areas/{areaId} {
+      allow get: if isValidId(areaId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(areaId) && isValidArea(incoming()) && incoming().id == areaId && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(areaId) && isValidArea(incoming()) && incoming().id == existing().id && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(areaId) && isAdmin();
+    }
+
+    // 3. Public Customer Ratings & Reviews (Zero PII)
+    match /public_reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+      allow create: if isVerifiedUser() &&
+        isValidId(reviewId) &&
+        isValidPublicReview(incoming()) &&
+        incoming().id == reviewId &&
+        incoming().createdAt == request.time &&
+        (incoming().authorUid == request.auth.uid || isAdmin());
+      allow update: if isVerifiedUser() &&
+        isValidId(reviewId) &&
+        isValidPublicReview(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          isAdmin() ||
+          (
+            existing().authorUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'comment', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(reviewId) && isAdmin();
+    }
+
+    // 4. Platform Public Settings (Official Payment Number & Counters, Zero PII)
+    match /platform_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(settingId) && isValidPlatformSetting(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(settingId) && isValidPlatformSetting(incoming()) && isAdmin();
+      allow delete: if false;
+    }
+
+    // 5. Private User Profiles (Contains PII — Owner or Admin ONLY)
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (isAdmin() || existing().ownerUid == request.auth.uid);
+      allow list: if isVerifiedUser() && (isBootstrappedAdmin() || existing().ownerUid == request.auth.uid);
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().id == userId &&
+        (
+          isAdmin() ||
+          (
+            incoming().ownerUid == request.auth.uid &&
+            incoming().role in ['customer', 'worker'] &&
+            incoming().blocked == false &&
+            (!('approvalStatus' in incoming()) || incoming().approvalStatus == 'pending')
+          )
+        );
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAtIso == existing().createdAtIso &&
+        (
+          isAdmin() ||
+          (
+            existing().ownerUid == request.auth.uid &&
+            incoming().ownerUid == existing().ownerUid &&
+            incoming().role == existing().role &&
+            incoming().blocked == existing().blocked &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'address', 'areaId', 'profilePhoto', 'skills',
+              'experienceYears', 'workHistory', 'available', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(userId) && isAdmin();
+    }
+
+    // 6. Private Service Requests (Contains Address — Participant or Admin ONLY)
+    match /requests/{requestId} {
+      allow get: if isVerifiedUser() && isValidId(requestId) && (
+        isAdmin() ||
+        existing().customerUid == request.auth.uid ||
+        ('workerUid' in existing() && existing().workerUid == request.auth.uid)
+      );
+      allow list: if isVerifiedUser() && (
+        isBootstrappedAdmin() ||
+        existing().customerUid == request.auth.uid ||
+        ('workerUid' in existing() && existing().workerUid == request.auth.uid)
+      );
+      allow create: if isVerifiedUser() &&
+        isValidId(requestId) &&
+        isValidServiceRequest(incoming()) &&
+        incoming().id == requestId &&
+        (
+          isAdmin() ||
+          (
+            incoming().customerUid == request.auth.uid &&
+            incoming().status == 'Pending' &&
+            incoming().price == 0
+          )
+        );
+      allow update: if isVerifiedUser() &&
+        isValidId(requestId) &&
+        isValidServiceRequest(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAtIso == existing().createdAtIso &&
+        (
+          isAdmin() ||
+          (
+            !(existing().status in ['Paid', 'Rejected', 'Cancelled']) &&
+            existing().customerUid == request.auth.uid &&
+            incoming().customerUid == existing().customerUid &&
+            incoming().price == existing().price &&
+            isValidCustomerStateTransition() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'customerCompleted', 'customerCompletedAt', 'updatedAtIso', 'updatedAt'
+            ])
+          ) ||
+          (
+            !(existing().status in ['Paid', 'Rejected', 'Cancelled']) &&
+            'workerUid' in existing() &&
+            existing().workerUid == request.auth.uid &&
+            incoming().workerUid == existing().workerUid &&
+            incoming().price == existing().price &&
+            isValidWorkerStateTransition() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'workerCompleted', 'workerCompletedAt', 'updatedAtIso', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(requestId) && isAdmin();
+    }
+
+    // 7. Private Payments (Customer Owner or Admin ONLY)
+    match /payments/{paymentId} {
+      allow get: if isVerifiedUser() && isValidId(paymentId) && (
+        isAdmin() || existing().customerUid == request.auth.uid
+      );
+      allow list: if isVerifiedUser() && (
+        isBootstrappedAdmin() || existing().customerUid == request.auth.uid
+      );
+      allow create: if isVerifiedUser() &&
+        isValidId(paymentId) &&
+        isValidPayment(incoming()) &&
+        incoming().id == paymentId &&
+        (
+          isAdmin() ||
+          (
+            incoming().customerUid == request.auth.uid &&
+            incoming().status == 'Awaiting confirmation'
+          )
+        );
+      allow update: if isVerifiedUser() &&
+        isValidId(paymentId) &&
+        isValidPayment(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().createdAtIso == existing().createdAtIso &&
+        isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(paymentId) && isAdmin();
+    }
+
+    // 8. Admin Audit Logs (Admin ONLY)
+    match /admin_logs/{logId} {
+      allow get: if isVerifiedUser() && isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isVerifiedUser() && isValidId(logId) && isValidAdminLog(incoming()) && incoming().id == logId && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(logId) && isValidAdminLog(incoming()) && incoming().id == existing().id && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(logId) && isAdmin();
+    }
+
+    // 9. SMS Dispatch Logs (Admin ONLY)
+    match /sms_logs/{logId} {
+      allow get: if isVerifiedUser() && isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isVerifiedUser() && isValidId(logId) && isValidSmsLog(incoming()) && incoming().id == logId && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(logId) && isValidSmsLog(incoming()) && incoming().id == existing().id && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(logId) && isAdmin();
+    }
+
+    // 10. Trusted Admin Registry (Bootstrapped Admin ONLY)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && (isBootstrappedAdmin() || request.auth.uid == adminUid);
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin() && isValidId(adminUid) && isValidAdminMember(incoming());
+      allow update: if isBootstrappedAdmin() && isValidId(adminUid) && isValidAdminMember(incoming());
+      allow delete: if isBootstrappedAdmin() && isValidId(adminUid);
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan for adding a Reviews link to the public navigation bar that smoothly scrolls directly to the customer ratings and reviews section at the bottom of the homepage, including bilingual labels and a friendly empty state when no reviews exist yet.",
+  "updatedAt": "2026-12-05T08:34:22.707115048Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

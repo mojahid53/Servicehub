@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan for four Admin Panel upgrades: removing red urgent styling from left-sidebar count badges so all badges use a uniform calm neutral style, adding a segmented All/Customers/Workers/Blocked filter bar to the Users page, adding a new History tab under Operations showing a combined searchable timeline of Admin Actions, Customer Requests, and Dispatch SMS with category filters, and displaying a contextual Back to Overview button above the search bar whenever navigating from an Overview KPI card.",
+  "updatedAt": "2026-12-07T09:54:00.066133599Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

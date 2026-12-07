@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "Home repair trade offered by ServiceHub in Sylhet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameEn", "nameBn", "updatedAt"]
+    },
+    "Area": {
+      "title": "Area",
+      "description": "Sylhet Thana or service coverage area",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameEn", "nameBn", "updatedAt"]
+    },
+    "PublicReview": {
+      "title": "PublicReview",
+      "description": "Publicly visible non-PII customer rating and review for a completed service request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workerId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "workerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "serviceNameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "serviceNameBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "areaNameEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "areaNameBn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAtIso": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "requestId",
+        "customerId",
+        "workerId",
+        "customerName",
+        "workerName",
+        "serviceNameEn",
+        "serviceNameBn",
+        "areaNameEn",
+        "areaNameBn",
+        "rating",
+        "comment",
+        "authorUid",
+        "createdAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlatformSetting": {
+      "title": "PlatformSetting",
+      "description": "Global platform configuration and public counters",
+      "type": "object",
+      "properties": {
+        "companyPaymentNumber": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "verifiedWorkers": { "type": "integer" },
+        "completedJobs": { "type": "integer" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyPaymentNumber", "verifiedWorkers", "completedJobs", "updatedByUid", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer, technician, or admin user record (contains PII)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role": { "type": "string", "enum": ["customer", "worker", "admin"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "blocked": { "type": "boolean" },
+        "createdAtIso": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "areaId": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "nidNumber": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "nidPhoto": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "profilePhoto": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "skills": { "type": "array" },
+        "experienceYears": { "type": "integer" },
+        "workHistory": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "available": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "role", "name", "phone", "address", "blocked", "createdAtIso", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Customer service booking and lifecycle state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "areaId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "address": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "problem": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "issuePhoto": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "preferredDateTime": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Priced", "Confirmed", "Assigned", "In Progress", "Completed", "Paid", "Rejected", "Cancelled"]
+        },
+        "price": { "type": "number" },
+        "rejectReason": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "workerId": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "workerUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "workerCompleted": { "type": "boolean" },
+        "workerCompletedAt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "customerCompleted": { "type": "boolean" },
+        "customerCompletedAt": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "createdAtIso": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAtIso": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "customerUid",
+        "serviceId",
+        "areaId",
+        "address",
+        "problem",
+        "preferredDateTime",
+        "status",
+        "price",
+        "createdAtIso",
+        "updatedAtIso",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment record for a completed service request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["Cash", "bKash", "Nagad"] },
+        "trxId": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "senderNumber": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "status": { "type": "string", "enum": ["Awaiting confirmation", "Paid"] },
+        "createdAtIso": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "confirmedAtIso": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "requestId",
+        "customerId",
+        "customerUid",
+        "amount",
+        "method",
+        "trxId",
+        "senderNumber",
+        "status",
+        "createdAtIso",
+        "updatedAt"
+      ]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Audit log of admin operations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["worker", "request", "payment", "user", "catalog", "settings"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "detail": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAtIso": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "action", "detail", "createdAtIso", "updatedAt"]
+    },
+    "SmsLog": {
+      "title": "SmsLog",
+      "description": "Dispatch SMS notification record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phone": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "sentAtIso": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "phone", "message", "sentAtIso", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted admin UID registry entry",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Publicly readable catalog of Sylhet home repair trades managed by Admin"
+    },
+    "/areas/{areaId}": {
+      "schema": { "$ref": "#/entities/Area" },
+      "description": "Publicly readable catalog of Sylhet Thana coverage areas managed by Admin"
+    },
+    "/public_reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/PublicReview" },
+      "description": "Publicly readable non-PII customer reviews and ratings"
+    },
+    "/platform_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSetting" },
+      "description": "Global platform configuration such as company payment number and public counters"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles containing PII (phone, address, NID) restricted to owner or Admin"
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Service requests restricted to participating customer, assigned worker, or Admin"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment records restricted to customer owner or Admin"
+    },
+    "/admin_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Admin-only operations audit log"
+    },
+    "/sms_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SmsLog" },
+      "description": "Admin-only SMS dispatch history"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Admin-only trusted administrator registry"
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "adminPinClaimed": true,
+  "companyPaymentNumber": "01789463474",
+  "users": [
+    {
+      "id": "usr_admin",
+      "role": "admin",
+      "name": "ServiceHub Admin",
+      "phone": "admin",
+      "address": "Zindabazar Head Office, Kotwali, Sylhet",
+      "passwordHash": "a5fa58a4eb51311398ee2caf15d35fa7:dc1d4af3b0c3bea1d7b3e65832c67b99adbad1f4efc403941efa0364a6c1d24b1f1c27a6d32dbfbe8530cd0cb5bb9333b58cdb1e0f7ff3d2c686e5bc3722181c",
+      "blocked": false,
+      "createdAt": "2026-11-04T06:12:43.788Z"
+    },
+    {
+      "id": "usr_cust_1",
+      "role": "customer",
+      "name": "Tariqul Chowdhury",
+      "phone": "01711000001",
+      "address": "House 14, Road 3, Amberkhana, Kotwali, Sylhet",
+      "passwordHash": "a38e8d69d60b42710388d4b119ce4713:fe5e6b049579809bcb18cf76826eab574f3ddb4c9b09f62b81a8322e2b4a7fb7ff297e8b4c014554bd107b0c5ca1190928b68987ce5b7dbf6cab02b616e84015",
+      "blocked": false,
+      "createdAt": "2026-11-20T06:12:43.788Z"
+    },
+    {
+      "id": "usr_cust_2",
+      "role": "customer",
+      "name": "Nusrat Jahan",
+      "phone": "01711000002",
+      "address": "Flat 4B, Surma View, Subidbazar, Jalalabad, Sylhet",
+      "passwordHash": "8bf1a082a9fa44ad9a3a65d7195e8e0b:b53953f589087abcdfe67dc7b3f7427b01ff74b0a613a9141e72f20da692035da75afde44770b404e36b413e53efda6b718bd874df854508cdb5587a8a7e7b47",
+      "blocked": false,
+      "createdAt": "2026-11-24T06:12:43.788Z"
+    },
+    {
+      "id": "usr_work_1",
+      "role": "worker",
+      "name": "Kamrul Hasan",
+      "phone": "01811000001",
+      "address": "Noyasarak Lane, Kotwali, Sylhet",
+      "passwordHash": "9108afc014f940a7df774687f4367b8e:c2dd5f5d0ceaeb7d82f23eba0f1e576b8094db7ce93846d6406861ca7c8dfa1e35cbf2ecb2ce3f83b0c374cd105d8fbd9347950323c80f65ceaa8e28e15cba69",
+      "blocked": false,
+      "createdAt": "2026-11-14T06:12:43.788Z",
+      "areaId": "area_kotwali",
+      "nidNumber": "1991911023481",
+      "nidPhoto": "sample-nid-kamrul.svg",
+      "profilePhoto": "sample-worker-profile.jpg",
+      "skills": [
+        "svc_electrician",
+        "svc_ac_tech",
+        "svc_fridge_tech"
+      ],
+      "experienceYears": 7,
+      "workHistory": "7 years servicing inverter split ACs, residential circuit breakers, IPS lines, and double-door refrigerators across Kotwali and Amberkhana.",
+      "approvalStatus": "approved",
+      "available": true
+    },
+    {
+      "id": "usr_work_2",
+      "role": "worker",
+      "name": "Rafiqul Islam",
+      "phone": "01811000002",
+      "address": "Modina Market Road, Jalalabad, Sylhet",
+      "passwordHash": "8629dd171f00978a5f9e88b76dac0bdf:4afa3ffd9be79a744a5f516fd3688f1ff37736a96dcdb5a7a6e7a42da37cc17544997823a6af995422003001703c002650a95ef59a217a63daae1effde1813cd",
+      "blocked": false,
+      "createdAt": "2026-11-16T06:12:43.788Z",
+      "areaId": "area_jalalabad",
+      "nidNumber": "1988912045892",
+      "nidPhoto": "sample-nid-rafiqul.svg",
+      "profilePhoto": "sample-worker-profile.jpg",
+      "skills": [
+        "svc_plumber",
+        "svc_tile_fitter",
+        "svc_mason",
+        "svc_washer_tech"
+      ],
+      "experienceYears": 9,
+      "workHistory": "9 years in concealed bathroom plumbing, ceramic floor tiling, wall plastering, and front-load washing machine drain repairs.",
+      "approvalStatus": "approved",
+      "available": true
+    },
+    {
+      "id": "usr_work_3",
+      "role": "worker",
+      "name": "Sohel Ahmed",
+      "phone": "01811000003",
+      "address": "Tilagarh Point, Shahporan, Sylhet",
+      "passwordHash": "a11eea683b148ed520bf3f7a2dfb5609:4d280c8ba601765570ac3be28162b42f859ef0b645817dcd1daf224b677cc47464ccc4cf4683c4f30f2092dd774798e92d8e84c3a6dbd0dd92705da52bdde639",
+      "blocked": false,
+      "createdAt": "2026-12-03T06:12:43.788Z",
+      "areaId": "area_shahporan",
+      "nidNumber": "1995913088124",
+      "nidPhoto": "sample-nid-sohel.svg",
+      "profilePhoto": "sample-worker-profile.jpg",
+      "skills": [
+        "svc_ac_tech",
+        "svc_electrician"
+      ],
+      "experienceYears": 4,
+      "workHistory": "4 years with a local Sylhet HVAC workshop installing 1.5-ton split units, gas refilling, and house wiring.",
+      "approvalStatus": "approved",
+      "available": true
+    },
+    {
+      "id": "usr_b02a916fc6",
+      "role": "customer",
+      "name": "faruk",
+      "phone": "01722222222",
+      "address": "amborkhana,sylhet",
+      "passwordHash": "7d9369cdeaf6abb46c759e9a6ef4d576:18373fc7cebbbba031c77966c8471b8b08d98e3e332cfaf3cabd3e88c820c28b9ea679b11a47df57962eb7b823691c8f44fcf4ea19eb944f40f710a2d8f75784",
+      "blocked": false,
+      "createdAt": "2026-12-04T14:27:55.898Z"
+    },
+    {
+      "id": "usr_46ba937742",
+      "role": "customer",
+      "name": "moin",
+      "phone": "01727406919",
+      "address": "mah",
+      "passwordHash": "ce0f00b78a90eaf9a57dec0f833e3be6:ff5267bb492260394c2d20bc14a652fcada11bab65044235a42d0ebcd69dfcc0666574cb7dfcb057aac6f9e7ddaaeccaacf52812ab91510b5accc8667abaecd4",
+      "blocked": false,
+      "createdAt": "2026-12-07T18:39:53.905Z"
+    },
+    {
+      "id": "usr_51aee1ece5",
+      "role": "worker",
+      "name": "asif",
+      "phone": "01300560790",
+      "address": "mah",
+      "passwordHash": "437fabe402e7b01643a3e866a4caeda4:bce4288c20deba90e4b05e5dd28895cae859a6a8421fa0485ad5397cff83a9e1efb19018a3a05f7b4809295ae65c0acd137eaf6107fa1096dd87d1c3e349073a",
+      "blocked": false,
+      "createdAt": "2026-12-07T18:43:04.336Z",
+      "areaId": "area_kotwali",
+      "nidPhoto": "nid_4eaa1d2780bc5b29.jpg",
+      "profilePhoto": "profile_7bf8eb4b0a27cb45.jpg",
+      "skills": [
+        "svc_electrician",
+        "svc_washer_tech",
+        "svc_plumber"
+      ],
+      "experienceYears": 2,
+      "workHistory": "ijfief",
+      "approvalStatus": "approved",
+      "available": true
+    }
+  ],
+  "sessions": [
+    {
+      "token": "bdaf2b4c212efef777d759a9dfb773d42bc8aaab2dda73173868e5529edbbcce",
+      "userId": "usr_admin",
+      "role": "admin",
+      "expiresAt": "2026-12-14T16:55:37.546Z"
+    }
+  ],
+  "services": [
+    {
+      "id": "svc_electrician",
+      "nameEn": "Electrician",
+      "nameBn": "ইলেকট্রিশিয়ান"
+    },
+    {
+      "id": "svc_ac_tech",
+      "nameEn": "AC Technician",
+      "nameBn": "এসি টেকনিশিয়ান"
+    },
+    {
+      "id": "svc_mason",
+      "nameEn": "Mason",
+      "nameBn": "রাজমিস্ত্রি"
+    },
+    {
+      "id": "svc_fridge_tech",
+      "nameEn": "Refrigerator Technician",
+      "nameBn": "ফ্রিজ টেকনিশিয়ান"
+    },
+    {
+      "id": "svc_washer_tech",
+      "nameEn": "Washing Machine Technician",
+      "nameBn": "ওয়াশিং মেশিন টেকনিশিয়ান"
+    },
+    {
+      "id": "svc_tile_fitter",
+      "nameEn": "Tile Fitter",
+      "nameBn": "টাইলস মিস্ত্রি"
+    },
+    {
+      "id": "svc_plumber",
+      "nameEn": "Plumber",
+      "nameBn": "প্লাম্বার"
+    }
+  ],
+  "areas": [
+    {
+      "id": "area_kotwali",
+      "nameEn": "Kotwali (Sylhet Sadar)",
+      "nameBn": "কোতোয়ালি (সিলেট সদর)"
+    },
+    {
+      "id": "area_jalalabad",
+      "nameEn": "Jalalabad",
+      "nameBn": "জালালাবাদ"
+    },
+    {
+      "id": "area_shahporan",
+      "nameEn": "Shahporan",
+      "nameBn": "শাহপরান"
+    },
+    {
+      "id": "area_moglabazar",
+      "nameEn": "Moglabazar",
+      "nameBn": "মোগলাবাজার"
+    },
+    {
+      "id": "area_south_surma",
+      "nameEn": "South Surma",
+      "nameBn": "দক্ষিণ সুরমা"
+    },
+    {
+      "id": "area_airport",
+      "nameEn": "Airport (Bimanbandar)",
+      "nameBn": "এয়ারপোর্ট (বিমানবন্দর)"
+    },
+    {
+      "id": "area_beanibazar",
+      "nameEn": "Beanibazar",
+      "nameBn": "বিয়ানীবাজার"
+    },
+    {
+      "id": "area_golapganj",
+      "nameEn": "Golapganj",
+      "nameBn": "গোলাপগঞ্জ"
+    },
+    {
+      "id": "area_bishwanath",
+      "nameEn": "Bishwanath",
+      "nameBn": "বিশ্বনাথ"
+    },
+    {
+      "id": "area_jaintiapur",
+      "nameEn": "Jaintiapur",
+      "nameBn": "জৈন্তাপুর"
+    }
+  ],
+  "requests": [
+    {
+      "id": "req_1001",
+      "customerId": "usr_cust_1",
+      "serviceId": "svc_ac_tech",
+      "areaId": "area_kotwali",
+      "address": "House 14, Road 3, Amberkhana, Sylhet",
+      "problem": "1.5-ton bedroom split AC is running but not cooling; water dripping from indoor unit.",
+      "preferredDateTime": "2026-12-05 11:00",
+      "status": "Priced",
+      "price": 1000,
+      "createdAt": "2026-12-03T20:36:43.788Z",
+      "updatedAt": "2026-12-07T18:38:19.665Z"
+    },
+    {
+      "id": "req_1002",
+      "customerId": "usr_cust_1",
+      "serviceId": "svc_electrician",
+      "areaId": "area_kotwali",
+      "address": "House 14, Road 3, Amberkhana, Sylhet",
+      "problem": "Main distribution board breaker trips whenever kitchen geyser and oven run together.",
+      "preferredDateTime": "2026-12-05 15:30",
+      "status": "Priced",
+      "price": 1200,
+      "createdAt": "2026-12-03T06:12:43.788Z",
+      "updatedAt": "2026-12-04T12:49:45.087Z"
+    },
+    {
+      "id": "req_1003",
+      "customerId": "usr_cust_2",
+      "serviceId": "svc_plumber",
+      "areaId": "area_jalalabad",
+      "address": "Flat 4B, Surma View, Subidbazar, Sylhet",
+      "problem": "Kitchen sink trap is leaking heavily and bathroom mixer tap pressure is very low.",
+      "preferredDateTime": "2026-12-04 10:00",
+      "status": "Assigned",
+      "price": 950,
+      "workerId": "usr_work_2",
+      "createdAt": "2026-12-02T06:12:43.788Z",
+      "updatedAt": "2026-12-07T18:38:32.024Z"
+    },
+    {
+      "id": "req_1004",
+      "customerId": "usr_cust_1",
+      "serviceId": "svc_fridge_tech",
+      "areaId": "area_kotwali",
+      "address": "House 14, Road 3, Amberkhana, Sylhet",
+      "problem": "Bottom refrigerator chamber is warm while freezer is frosty; compressor clicks every 5 minutes.",
+      "preferredDateTime": "2026-12-04 14:00",
+      "status": "Assigned",
+      "price": 1850,
+      "workerId": "usr_work_1",
+      "createdAt": "2026-12-01T06:12:43.788Z",
+      "updatedAt": "2026-12-02T06:12:43.788Z"
+    },
+    {
+      "id": "req_1005",
+      "customerId": "usr_cust_2",
+      "serviceId": "svc_washer_tech",
+      "areaId": "area_jalalabad",
+      "address": "Flat 4B, Surma View, Subidbazar, Sylhet",
+      "problem": "Front-load washing machine stops before spin cycle with drain error code.",
+      "preferredDateTime": "2026-12-02 16:00",
+      "status": "Completed",
+      "price": 1400,
+      "workerId": "usr_work_2",
+      "createdAt": "2026-11-29T06:12:43.788Z",
+      "updatedAt": "2026-12-01T18:12:43.788Z"
+    },
+    {
+      "id": "req_1006",
+      "customerId": "usr_cust_1",
+      "serviceId": "svc_electrician",
+      "areaId": "area_kotwali",
+      "address": "House 14, Road 3, Amberkhana, Sylhet",
+      "problem": "Replace 4 ceiling fan capacitors and install 2 new wall sockets in study room.",
+      "preferredDateTime": "2026-11-28 11:00",
+      "status": "Paid",
+      "price": 1100,
+      "workerId": "usr_work_1",
+      "createdAt": "2026-11-27T06:12:43.788Z",
+      "updatedAt": "2026-11-28T06:12:43.788Z"
+    },
+    {
+      "id": "req_b1d4e0524e",
+      "customerId": "usr_b02a916fc6",
+      "serviceId": "svc_plumber",
+      "areaId": "area_airport",
+      "address": "amborkhana,sylhet",
+      "problem": "heavy problem",
+      "preferredDateTime": "2026-12-26T23:29",
+      "status": "In Progress",
+      "price": 2000,
+      "workerId": "usr_51aee1ece5",
+      "workerCompleted": true,
+      "workerCompletedAt": "2026-12-07T18:48:08.121Z",
+      "createdAt": "2026-12-04T14:28:37.261Z",
+      "updatedAt": "2026-12-07T18:48:08.121Z"
+    },
+    {
+      "id": "req_e49897ec36",
+      "customerId": "usr_46ba937742",
+      "serviceId": "svc_ac_tech",
+      "areaId": "area_kotwali",
+      "address": "mah,sust",
+      "problem": "hgffegff",
+      "issuePhoto": "issue_2b9aab9589fc9d88.jpg",
+      "preferredDateTime": "2026-12-09T03:43",
+      "status": "Assigned",
+      "price": 1200,
+      "workerId": "usr_work_3",
+      "createdAt": "2026-12-07T18:40:50.878Z",
+      "updatedAt": "2026-12-07T18:44:12.827Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_1005",
+      "requestId": "req_1005",
+      "customerId": "usr_cust_2",
+      "amount": 1400,
+      "method": "bKash",
+      "trxId": "BKH948271XZ",
+      "senderNumber": "01711000002",
+      "status": "Awaiting confirmation",
+      "createdAt": "2026-12-03T01:24:43.788Z"
+    },
+    {
+      "id": "pay_1006",
+      "requestId": "req_1006",
+      "customerId": "usr_cust_1",
+      "amount": 1100,
+      "method": "Nagad",
+      "trxId": "NGD773120QA",
+      "senderNumber": "01711000001",
+      "status": "Paid",
+      "createdAt": "2026-11-28T01:24:43.788Z",
+      "confirmedAt": "2026-11-28T06:12:43.788Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev_1006",
+      "requestId": "req_1006",
+      "customerId": "usr_cust_1",
+      "workerId": "usr_work_1",
+      "rating": 5,
+      "comment": "Arrived right on schedule in Amberkhana, neat wiring work, and exact fixed price with no surprises.",
+      "createdAt": "2026-11-28T11:00:43.788Z"
+    }
+  ],
+  "smsLogs": [
+    {
+      "id": "sms_cbea96058e",
+      "phone": "01811000003",
+      "message": "ServiceHub Dispatch: New AC Technician job (#req_e49897ec36) in Kotwali (Sylhet Sadar). Price: BDT 1200. Preferred: 2026-12-09T03:43. Open ServiceHub to start.",
+      "sentAt": "2026-12-07T18:44:12.831Z"
+    },
+    {
+      "id": "sms_4e7999a812",
+      "phone": "01300560790",
+      "message": "ServiceHub Dispatch: New Plumber job (#req_b1d4e0524e) in Airport (Bimanbandar). Price: BDT 2000. Preferred: 2026-12-26T23:29. Open ServiceHub to start.",
+      "sentAt": "2026-12-07T18:43:52.960Z"
+    },
+    {
+      "id": "sms_2f10f47796",
+      "phone": "01811000002",
+      "message": "ServiceHub Dispatch: New Plumber job (#req_1003) in Jalalabad. Price: BDT 950. Preferred: 2026-12-04 10:00. Open ServiceHub to start.",
+      "sentAt": "2026-12-07T18:38:32.027Z"
+    },
+    {
+      "id": "sms_1001",
+      "phone": "01811000001",
+      "message": "ServiceHub Dispatch: New Refrigerator Technician job (#req_1004) in Kotwali (Sylhet Sadar). Price: BDT 1850. Preferred: 2026-12-04 14:00. Open ServiceHub to start.",
+      "sentAt": "2026-12-02T06:12:43.788Z"
+    }
+  ],
+  "adminLogs": [
+    {
+      "id": "act_65201e6c85",
+      "category": "request",
+      "action": "Assigned Technician",
+      "detail": "Request #req_e49897ec36 assigned to Sohel Ahmed (01811000003).",
+      "createdAt": "2026-12-07T18:44:12.827Z"
+    },
+    {
+      "id": "act_e852ce504b",
+      "category": "request",
+      "action": "Assigned Technician",
+      "detail": "Request #req_b1d4e0524e assigned to asif (01300560790).",
+      "createdAt": "2026-12-07T18:43:52.957Z"
+    },
+    {
+      "id": "act_341dc15be0",
+      "category": "worker",
+      "action": "Approved Worker NID",
+      "detail": "asif (01300560790) approved for active dispatch.",
+      "createdAt": "2026-12-07T18:43:28.919Z"
+    },
+    {
+      "id": "act_3d0eb925f8",
+      "category": "request",
+      "action": "Set Final Price",
+      "detail": "Request #req_e49897ec36 priced at BDT 1200.",
+      "createdAt": "2026-12-07T18:41:21.328Z"
+    },
+    {
+      "id": "act_e0b8ebcda6",
+      "category": "request",
+      "action": "Assigned Technician",
+      "detail": "Request #req_1003 assigned to Rafiqul Islam (01811000002).",
+      "createdAt": "2026-12-07T18:38:32.024Z"
+    },
+    {
+      "id": "act_f2e26d4e86",
+      "category": "request",
+      "action": "Set Final Price",
+      "detail": "Request #req_1001 priced at BDT 1000.",
+      "createdAt": "2026-12-07T18:38:19.665Z"
+    },
+    {
+      "id": "act_442c220dd4",
+      "category": "worker",
+      "action": "Updated Worker Availability",
+      "detail": "Kamrul Hasan marked Available.",
+      "createdAt": "2026-12-07T18:37:56.837Z"
+    },
+    {
+      "id": "act_dcfb2d0817",
+      "category": "worker",
+      "action": "Updated Worker Availability",
+      "detail": "Kamrul Hasan marked Busy.",
+      "createdAt": "2026-12-07T18:37:51.564Z"
+    },
+    {
+      "id": "act_d5605a7eae",
+      "category": "worker",
+      "action": "Approved Worker NID",
+      "detail": "Sohel Ahmed (01811000003) approved for active dispatch.",
+      "createdAt": "2026-12-07T18:37:43.679Z"
+    },
+    {
+      "id": "act_508483e06a",
+      "category": "settings",
+      "action": "Updated Payment Number",
+      "detail": "Company bKash/Nagad number set to 01789463474.",
+      "createdAt": "2026-12-04T14:30:27.775Z"
+    },
+    {
+      "id": "act_8ddbdeef43",
+      "category": "settings",
+      "action": "Updated Payment Number",
+      "detail": "Company bKash/Nagad number set to 01789463474.",
+      "createdAt": "2026-12-04T14:30:13.828Z"
+    },
+    {
+      "id": "act_207bab2231",
+      "category": "settings",
+      "action": "Updated Payment Number",
+      "detail": "Company bKash/Nagad number set to 01789463474.",
+      "createdAt": "2026-12-04T14:30:11.742Z"
+    },
+    {
+      "id": "act_8d2655e2ae",
+      "category": "settings",
+      "action": "Updated Payment Number",
+      "detail": "Company bKash/Nagad number set to 01789463474.",
+      "createdAt": "2026-12-04T14:30:08.166Z"
+    },
+    {
+      "id": "act_23f400ef93",
+      "category": "request",
+      "action": "Set Final Price",
+      "detail": "Request #req_b1d4e0524e priced at BDT 2000.",
+      "createdAt": "2026-12-04T14:29:20.640Z"
+    }
+  ]
+}
