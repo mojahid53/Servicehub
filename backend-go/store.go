@@ -567,6 +567,8 @@ func buildSeedData(adminPassword string) *DB {
 			"Front-load washing machine stops before spin cycle with drain error code.", "2026-12-02 16:00", "Completed", 1400, "usr_work_2", 5, 2.5),
 		req("req_1006", "usr_cust_1", "svc_electrician", "area_kotwali", amberkhana,
 			"Replace 4 ceiling fan capacitors and install 2 new wall sockets in study room.", "2026-11-28 11:00", "Paid", 1100, "usr_work_1", 7, 6),
+		req("req_1007", "usr_cust_2", "svc_tile_fitter", "area_jalalabad", subidbazar,
+			"Six cracked bathroom floor tiles need replacing and the grout around the shower area is coming loose.", "2026-11-26 10:00", "Paid", 1600, "usr_work_2", 9, 8),
 	}
 
 	return &DB{
@@ -580,10 +582,14 @@ func buildSeedData(adminPassword string) *DB {
 				TrxID: "BKH948271XZ", SenderNumber: "01711000002", Status: "Awaiting confirmation", CreatedAt: iso(1.2)},
 			{ID: "pay_1006", RequestID: "req_1006", CustomerID: "usr_cust_1", Amount: 1100, Method: "Nagad",
 				TrxID: "NGD773120QA", SenderNumber: "01711000001", Status: "Paid", CreatedAt: iso(6.2), ConfirmedAt: iso(6)},
+			{ID: "pay_1007", RequestID: "req_1007", CustomerID: "usr_cust_2", Amount: 1600, Method: "bKash",
+				TrxID: "BKH615204QM", SenderNumber: "01711000002", Status: "Paid", CreatedAt: iso(8.2), ConfirmedAt: iso(8)},
 		},
 		Reviews: []ReviewRecord{
 			{ID: "rev_1006", RequestID: "req_1006", CustomerID: "usr_cust_1", WorkerID: "usr_work_1", Rating: 5,
 				Comment: "Arrived right on schedule in Amberkhana, neat wiring work, and exact fixed price with no surprises.", CreatedAt: iso(5.8)},
+			{ID: "rev_1007", RequestID: "req_1007", CustomerID: "usr_cust_2", WorkerID: "usr_work_2", Rating: 5,
+				Comment: "Rafiqul replaced the cracked bathroom tiles in one visit, matched the colour well and left the place clean.", CreatedAt: iso(7.8)},
 		},
 		SmsLogs: []SmsLogRecord{
 			{ID: "sms_1001", Phone: "01811000001",

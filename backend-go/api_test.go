@@ -281,7 +281,7 @@ func TestFullServiceLifecycle(t *testing.T) {
 	st, b = admin.do("GET", "/api/admin/overview", nil)
 	expect(t, "overview", st, 200, b)
 	stats := obj(b["stats"])
-	if stats["paidJobs"].(float64) != 2 || stats["totalRevenue"].(float64) != 2600 || stats["pendingWorkers"].(float64) != 1 {
+	if stats["paidJobs"].(float64) != 3 || stats["totalRevenue"].(float64) != 4200 || stats["pendingWorkers"].(float64) != 1 {
 		t.Fatalf("stats: %v", stats)
 	}
 	for _, w := range b["workers"].([]any) {
@@ -435,7 +435,7 @@ func TestAdminToolsAndBundle(t *testing.T) {
 		"reviews": []any{map[string]any{"id": "rev_cloud", "requestId": "req_1006", "rating": "9", "comment": "ok"}},
 	})
 	expect(t, "hydrate", st, 200, b)
-	if b["restored"].(float64) != 2 || b["reviewCount"].(float64) != 2 {
+	if b["restored"].(float64) != 2 || b["reviewCount"].(float64) != 3 {
 		t.Fatalf("hydrate summary: %v", b)
 	}
 	cloud := &client{t: t, base: srv.URL}
@@ -445,7 +445,7 @@ func TestAdminToolsAndBundle(t *testing.T) {
 	expect(t, "reset needs RESET", st, 400, b)
 	st, b = admin.do("POST", "/api/admin/reset", map[string]any{"confirmText": "RESET", "clearRequests": true, "clearCustomers": true})
 	expect(t, "reset", st, 200, b)
-	if obj(b["cleared"])["requests"].(float64) != 6 || obj(b["cleared"])["customers"].(float64) != 3 {
+	if obj(b["cleared"])["requests"].(float64) != 7 || obj(b["cleared"])["customers"].(float64) != 3 {
 		t.Fatalf("cleared: %v", b["cleared"])
 	}
 
