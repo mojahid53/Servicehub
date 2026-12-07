@@ -1,0 +1,45 @@
+{{define "content"}}
+<section class="card" style="max-width:640px; margin: 1rem auto;">
+  <h2 style="margin-top:0;">{{t .Lang "signup_worker"}}</h2>
+  {{if .Error}}
+    <div class="form-error">{{.Error}}</div>
+  {{end}}
+  <form method="POST" action="/register/worker" enctype="multipart/form-data">
+    <label>{{t .Lang "name"}}</label>
+    <input type="text" name="name" required>
+    <label>{{t .Lang "phone"}} (01XXXXXXXXX)</label>
+    <input type="text" name="phone" required pattern="01[3-9][0-9]{8}">
+    <label>{{t .Lang "areas"}}</label>
+    <select name="area_id" required>
+      {{range .Areas}}
+        <option value="{{.ID}}">{{areaLabel $.Lang .}}</option>
+      {{end}}
+    </select>
+    <label>{{t .Lang "address"}}</label>
+    <input type="text" name="address" required>
+    <label>{{t .Lang "password"}}</label>
+    <input type="password" name="password" required minlength="6">
+    <label>NID Number (10, 13, or 17 digits)</label>
+    <input type="text" name="nid_number" required>
+    <label>NID Photo (Admin-only private upload)</label>
+    <input type="file" name="nid_photo" accept="image/*" required>
+    <label>Profile Photo</label>
+    <input type="file" name="profile_photo" accept="image/*" required>
+    <label>Skills</label>
+    <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+      {{range .Services}}
+        <label style="font-weight:400; display:inline-flex; gap:0.35rem; align-items:center;">
+          <input type="checkbox" name="skills" value="{{.ID}}"> {{serviceLabel $.Lang .}}
+        </label>
+      {{end}}
+    </div>
+    <label>Years of Experience</label>
+    <input type="number" name="experience_years" min="0" max="50" value="2" required>
+    <label>Short Work History</label>
+    <textarea name="work_history" rows="3" required></textarea>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-teal" type="submit">{{t .Lang "submit"}}</button>
+    </div>
+  </form>
+</section>
+{{end}}

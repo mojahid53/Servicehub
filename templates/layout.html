@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{t .Lang "app_name"}} — Sylhet</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">{{t .Lang "app_name"}}</a>
+      <nav class="nav">
+        <a href="/">{{t .Lang "home"}}</a>
+        {{if .User}}
+          <a href="/{{.User.Role}}">{{t .Lang "dashboard"}} ({{.User.Name}})</a>
+          <a href="/logout">{{t .Lang "logout"}}</a>
+        {{else}}
+          <a href="/login">{{t .Lang "login"}}</a>
+          <a href="/register/customer">{{t .Lang "signup_customer"}}</a>
+          <a href="/register/worker">{{t .Lang "signup_worker"}}</a>
+        {{end}}
+        {{if eq .Lang "en"}}
+          <a class="btn btn-primary" href="/lang?l=bn">বাংলা</a>
+        {{else}}
+          <a class="btn btn-primary" href="/lang?l=en">English</a>
+        {{end}}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {{if .Flash}}
+      <div class="flash">{{.Flash}}</div>
+    {{end}}
+    {{template "content" .}}
+  </main>
+  <footer>ServiceHub Sylhet · Pure Go Standard Library Edition</footer>
+</body>
+</html>

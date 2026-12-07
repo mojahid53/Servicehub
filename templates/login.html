@@ -1,0 +1,34 @@
+{{define "content"}}
+<div class="grid grid-3" style="margin-bottom:1.25rem;">
+  <section class="card" style="margin-bottom:0;">
+    <h3 style="margin-top:0;">Customer</h3>
+    <p style="font-size:0.88rem; color:var(--muted);">Needs: Name, phone, Sylhet address, password.</p>
+    <a class="btn btn-primary" href="/register/customer">{{t .Lang "signup_customer"}}</a>
+  </section>
+  <section class="card" style="margin-bottom:0;">
+    <h3 style="margin-top:0;">Technician (Worker)</h3>
+    <p style="font-size:0.88rem; color:var(--muted);">Needs: NID number, NID &amp; profile photos, skills, experience (pending Admin approval).</p>
+    <a class="btn btn-teal" href="/register/worker">{{t .Lang "signup_worker"}}</a>
+  </section>
+  <section class="card" style="margin-bottom:0;">
+    <h3 style="margin-top:0;">Admin</h3>
+    <p style="font-size:0.88rem; color:var(--muted);">System-seeded account (<span class="mono">admin</span>). No public signup — sign in below.</p>
+  </section>
+</div>
+
+<section class="card" style="max-width:480px; margin: 1rem auto;">
+  <h2 style="margin-top:0;">{{t .Lang "login"}} (Customer · Worker · Admin)</h2>
+  {{if .Error}}
+    <div class="form-error">{{.Error}}</div>
+  {{end}}
+  <form method="POST" action="/login">
+    <label>{{t .Lang "phone"}}</label>
+    <input type="text" name="phone" value="{{.Phone}}" required placeholder="01XXXXXXXXX or admin">
+    <label>{{t .Lang "password"}}</label>
+    <input type="password" name="password" required>
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" type="submit">{{t .Lang "login"}}</button>
+    </div>
+  </form>
+</section>
+{{end}}

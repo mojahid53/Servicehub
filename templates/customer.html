@@ -1,0 +1,118 @@
+{{define "content"}}
+<div class="grid grid-2">
+  <section class="card">
+    <h2 style="margin-top:0;">{{t .Lang "post_request"}}</h2>
+    <form method="POST" action="/customer/requests/new">
+      <label>{{t .Lang "services"}}</label>
+      <select name="service_id" required>
+        {{range .Services}}<option value="{{.ID}}">{{serviceLabel $.Lang .}}</option>{{end}}
+      </select>
+      <label>{{t .Lang "areas"}}</label>
+      <select name="area_id" required>
+        {{range .Areas}}<option value="{{.ID}}">{{areaLabel $.Lang .}}</option>{{end}}
+      </select>
+      <label>{{t .Lang "address"}}</label>
+      <input type="text" name="address" value="{{.User.Address}}" required>
+      <label>{{t .Lang "preferred_time"}}</label>
+      <input type="text" name="preferred_datetime" placeholder="2026-12-10 11:00" required>
+      <label>{{t .Lang "problem"}}</label>
+      <textarea name="problem" rows="3" required></textarea>
+      <div style="margin-top:1rem;">
+        <button class="btn btn-primary" type="submit">{{t .Lang "submit"}}</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;">Edit Profile</h2>
+    <form method="POST" action="/customer/profile">
+      <label>{{t .Lang "name"}}</label>
+      <input type="text" name="name" value="{{.User.Name}}" required>
+      <label>{{t .Lang "address"}}</label>
+      <input type="text" name="address" value="{{.User.Address}}" required>
+      <div style="margin-top:1rem;">
+        <button class="btn btn-navy" type="submit">{{t .Lang "save"}}</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0;">{{t .Lang "my_requests"}}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Service & Area</th><th>Problem</th><th>{{t .Lang "status"}}</th><th>{{t .Lang "price"}}</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {{range .Requests}}
+        <tr>
+          <td><strong>{{serviceLabel $.Lang .Service}}</strong><br><small>{{areaLabel $.Lang .Area}}</small></td>
+          <td>{{.Req.Problem}}<br><small>{{.Req.PreferredDateTime}}</small>
+            {{if .WorkerName}}<br><strong>Technician:</strong> {{.WorkerName}} ({{.WorkerPhone}}){{end}}
+            {{if .Req.RejectReason}}<br><span style="color:var(--danger);">Reason: {{.Req.RejectReason}}</span>{{end}}
+          </td>
+          <td class="status-text">{{.Req.Status}}{{if eq .Req.Status "Completed"}} (Unpaid){{else if or (eq .Req.Status "Rejected") (eq .Req.Status "Cancelled")}} (Closed){{end}}</td>
+          <td class="mono">{{if gt .Req.Price 0}}BDT {{.Req.Price}}{{else}}—{{end}}</td>
+          <td>
+            {{if eq .Req.Status "Pending"}}
+              <form method="POST" action="/customer/requests/cancel" class="inline-form">
+                <input type="hidden" name="id" value="{{.Req.ID}}">
+                <button class="btn btn-outline" type="submit">{{t $.Lang "cancel"}}</button>
+              </form>
+            {{end}}
+            {{if eq .Req.Status "Priced"}}
+              <form method="POST" action="/customer/requests/accept" class="inline-form">
+                <input type="hidden" name="id" value="{{.Req.ID}}">
+                <button class="btn btn-teal" type="submit">{{t $.Lang "accept_price"}}</button>
+              </form>
+              <form method="POST" action="/customer/requests/cancel" class="inline-form">
+                <input type="hidden" name="id" value="{{.Req.ID}}">
+                <button class="btn btn-outline" type="submit">{{t $.Lang "cancel"}}</button>
+              </form>
+            {{end}}
+            {{if eq .Req.Status "In Progress"}}
+              {{if .Req.CustomerCompleted}}
+                <small><strong>You confirmed Completed</strong> — waiting for technician.</small>
+              {{else}}
+                <form method="POST" action="/customer/requests/complete" class="inline-form">
+                  <input type="hidden" name="id" value="{{.Req.ID}}">
+                  <button class="btn btn-teal" type="submit">Confirm Work Completed</button>
+                </form>
+              {{end}}
+              <br><small>Technician: {{if .Req.WorkerCompleted}}Completed ✓{{else}}Pending{{end}} · Customer: {{if .Req.CustomerCompleted}}Completed ✓{{else}}Pending{{end}}</small>
+            {{end}}
+            {{if eq .Req.Status "Completed"}}
+              {{if .Payment}}
+                <strong>Payment: {{.Payment.Method}} ({{.Payment.Status}})</strong>
+              {{else}}
+                <form method="POST" action="/customer/requests/pay">
+                  <input type="hidden" name="id" value="{{.Req.ID}}">
+                  <small>Company bKash/Nagad: <strong>{{$.CompanyPaymentNumber}}</strong></small>
+                  <select name="method"><option value="Cash">Cash</option><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select>
+                  <input type="text" name="sender_number" placeholder="Sender Phone (if bKash/Nagad)">
+                  <input type="text" name="trx_id" placeholder="Transaction ID (if bKash/Nagad)">
+                  <button class="btn btn-primary" type="submit" style="margin-top:0.35rem;">{{t $.Lang "pay_now"}}</button>
+                </form>
+              {{end}}
+            {{end}}
+            {{if eq .Req.Status "Paid"}}
+              {{if .Review}}
+                <span>Rated {{.Review.Rating}}/5: "{{.Review.Comment}}"</span>
+              {{else}}
+                <form method="POST" action="/customer/requests/review">
+                  <input type="hidden" name="id" value="{{.Req.ID}}">
+                  <select name="rating"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select>
+                  <input type="text" name="comment" placeholder="Short review" required>
+                  <button class="btn btn-teal" type="submit" style="margin-top:0.35rem;">{{t $.Lang "rate_service"}}</button>
+                </form>
+              {{end}}
+            {{end}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+</section>
+{{end}}

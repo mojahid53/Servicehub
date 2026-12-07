@@ -1,0 +1,75 @@
+{{define "content"}}
+{{if not .Approved}}
+  <section class="card" style="max-width:600px; margin:2rem auto; text-align:center;">
+    <h2>Pending Admin Approval</h2>
+    <p>{{t .Lang "pending_approval"}}</p>
+    <p>Current status: <strong>{{.User.ApprovalStatus}}</strong></p>
+  </section>
+{{else}}
+  <section class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <h2 style="margin:0;">Technician Workspace — {{.User.Name}}</h2>
+      <p style="margin:0.25rem 0 0; color:var(--muted);">Status: <strong>{{if .User.Available}}{{t .Lang "available"}}{{else}}{{t .Lang "busy"}}{{end}}</strong></p>
+    </div>
+    <form method="POST" action="/worker/availability">
+      <button class="btn btn-primary" type="submit">Toggle {{t .Lang "availability"}}</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;">Assigned Jobs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Service & Area</th><th>Customer & Address</th><th>Problem & Time</th><th>Price</th><th>Action</th></tr></thead>
+        <tbody>
+          {{range .ActiveJobs}}
+          <tr>
+            <td><strong>{{serviceLabel $.Lang .Service}}</strong><br>{{areaLabel $.Lang .Area}}</td>
+            <td>{{.CustomerName}}<br><span class="mono">{{.CustomerPhone}}</span><br><small>{{.Req.Address}}</small></td>
+            <td>{{.Req.Problem}}<br><small>{{.Req.PreferredDateTime}}</small></td>
+            <td class="mono">BDT {{.Req.Price}}</td>
+            <td>
+              {{if eq .Req.Status "Assigned"}}
+                <form method="POST" action="/worker/jobs/start">
+                  <input type="hidden" name="id" value="{{.Req.ID}}">
+                  <button class="btn btn-teal" type="submit">{{t $.Lang "start_job"}}</button>
+                </form>
+              {{else if eq .Req.Status "In Progress"}}
+                {{if .Req.WorkerCompleted}}
+                  <small><strong>You marked Completed</strong> — waiting for customer.</small>
+                {{else}}
+                  <form method="POST" action="/worker/jobs/complete">
+                    <input type="hidden" name="id" value="{{.Req.ID}}">
+                    <button class="btn btn-primary" type="submit">{{t $.Lang "complete_job"}}</button>
+                  </form>
+                {{end}}
+                <br><small>Technician: {{if .Req.WorkerCompleted}}Completed ✓{{else}}Pending{{end}} · Customer: {{if .Req.CustomerCompleted}}Completed ✓{{else}}Pending{{end}}</small>
+              {{end}}
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;">Job History & Earnings (Total: BDT {{.TotalEarnings}})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Service</th><th>Area</th><th>Status</th><th>Price</th></tr></thead>
+        <tbody>
+          {{range .History}}
+          <tr>
+            <td>{{serviceLabel $.Lang .Service}}</td>
+            <td>{{areaLabel $.Lang .Area}}</td>
+            <td>{{.Req.Status}}</td>
+            <td class="mono">BDT {{.Req.Price}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{{end}}
+{{end}}

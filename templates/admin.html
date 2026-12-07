@@ -1,0 +1,220 @@
+{{define "content"}}
+<h1>{{t .Lang "admin_panel"}}</h1>
+<div class="grid grid-3" style="margin-bottom:1.25rem;">
+  <div class="kpi"><div class="kpi-val">{{.Stats.Customers}}</div><div class="kpi-lbl">Active Customers ({{.Stats.TotalCustomers}} total)</div></div>
+  <div class="kpi"><div class="kpi-val">{{.Stats.Workers}}</div><div class="kpi-lbl">Approved Workers ({{.Stats.AvailableWorkers}} available)</div></div>
+  <div class="kpi"><div class="kpi-val">{{.Stats.PendingWorkers}}</div><div class="kpi-lbl">Pending Workers ({{.Stats.RejectedWorkers}} rejected)</div></div>
+  <div class="kpi"><div class="kpi-val">{{.Stats.PendingRequests}}</div><div class="kpi-lbl">Pending Requests ({{.Stats.PricedRequests}} priced)</div></div>
+  <div class="kpi"><div class="kpi-val">{{.Stats.CompletedJobs}}</div><div class="kpi-lbl">Completed Jobs ({{.Stats.PaidJobs}} paid)</div></div>
+  <div class="kpi"><div class="kpi-val">{{.Stats.UnpaidJobs}}</div><div class="kpi-lbl">Unpaid Jobs (BDT {{.Stats.TotalRevenue}} collected)</div></div>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0;">Worker NID Verification</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name & Phone</th><th>NID</th><th>Experience & History</th><th>Action</th></tr></thead>
+      <tbody>
+        {{range .PendingWorkers}}
+        <tr>
+          <td><strong>{{.Name}}</strong><br><span class="mono">{{.Phone}}</span></td>
+          <td class="mono">{{.NIDNumber}}{{if .NIDPhoto}}<br><a href="/admin/nid/{{.NIDPhoto}}" target="_blank">View NID Photo</a>{{end}}</td>
+          <td>{{.ExperienceYears}} yrs — {{.WorkHistory}}</td>
+          <td>
+            <form method="POST" action="/admin/workers/verify" class="inline-form">
+              <input type="hidden" name="id" value="{{.ID}}">
+              <button class="btn btn-teal" name="action" value="approve">{{t $.Lang "approve"}}</button>
+              <button class="btn btn-danger" name="action" value="reject">{{t $.Lang "reject"}}</button>
+            </form>
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0;">Service Requests & Dispatch</h2>
+  <form method="GET" action="/admin" class="inline-form" style="margin-bottom:1rem;">
+    <select name="status" style="width:auto;">
+      <option value="">All Statuses</option>
+      <option value="Pending">Pending</option><option value="Priced">Priced</option>
+      <option value="Confirmed">Confirmed</option><option value="Assigned">Assigned</option>
+      <option value="In Progress">In Progress</option><option value="Completed">Completed</option>
+      <option value="Paid">Paid</option>
+    </select>
+    <select name="area" style="width:auto;">
+      <option value="">All Areas</option>
+      {{range .Areas}}<option value="{{.ID}}">{{areaLabel $.Lang .}}</option>{{end}}
+    </select>
+    <select name="service" style="width:auto;">
+      <option value="">All Services</option>
+      {{range .Services}}<option value="{{.ID}}">{{serviceLabel $.Lang .}}</option>{{end}}
+    </select>
+    <button class="btn btn-navy" type="submit">Filter</button>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Request</th><th>Customer & Problem</th><th>Status</th><th>Price</th><th>Admin Action</th></tr></thead>
+      <tbody>
+        {{range .Requests}}
+        <tr>
+          <td><strong>{{serviceLabel $.Lang .Service}}</strong><br><small>{{areaLabel $.Lang .Area}}</small></td>
+          <td>{{.CustomerName}} ({{.CustomerPhone}})<br>{{.Req.Problem}}<br><small>{{.Req.Address}}</small></td>
+          <td class="status-text">{{.Req.Status}}{{if eq .Req.Status "Completed"}} (Unpaid){{else if or (eq .Req.Status "Rejected") (eq .Req.Status "Cancelled")}} (Closed){{end}}{{if .WorkerName}}<br><small>{{.WorkerName}}</small>{{end}}</td>
+          <td class="mono">{{if gt .Req.Price 0}}BDT {{.Req.Price}}{{else}}—{{end}}</td>
+          <td>
+            {{if or (eq .Req.Status "Pending") (eq .Req.Status "Priced")}}
+              <form method="POST" action="/admin/requests/price" class="inline-form">
+                <input type="hidden" name="id" value="{{.Req.ID}}">
+                <input type="number" name="price" value="{{if gt .Req.Price 0}}{{.Req.Price}}{{end}}" placeholder="Final BDT" style="width:110px;" required>
+                <button class="btn btn-teal" type="submit">{{if eq .Req.Status "Priced"}}Update Price{{else}}Set Price{{end}}</button>
+              </form>
+              <form method="POST" action="/admin/requests/reject" class="inline-form" style="margin-top:0.35rem;">
+                <input type="hidden" name="id" value="{{.Req.ID}}">
+                <input type="text" name="reason" placeholder="Reject reason" style="width:150px;" required>
+                <button class="btn btn-danger" type="submit">Reject</button>
+              </form>
+            {{else if or (eq .Req.Status "Confirmed") (eq .Req.Status "Assigned")}}
+              <form method="POST" action="/admin/requests/assign" class="inline-form">
+                <input type="hidden" name="id" value="{{.Req.ID}}">
+                <select name="worker_id" style="width:auto;" required>
+                  <option value="">-- {{if eq .Req.Status "Assigned"}}Select different technician{{else}}Choose technician{{end}} --</option>
+                  {{range .EligibleWorkers}}<option value="{{.ID}}">{{.Name}} ({{.Phone}})</option>{{end}}
+                </select>
+                <button class="btn btn-primary" type="submit">{{if eq .Req.Status "Assigned"}}Reassign{{else}}{{t $.Lang "assign"}}{{end}}</button>
+              </form>
+            {{else if eq .Req.Status "In Progress"}}
+              <small>Dual Completion — Technician: {{if .Req.WorkerCompleted}}Completed ✓{{else}}Pending{{end}} · Customer: {{if .Req.CustomerCompleted}}Completed ✓{{else}}Pending{{end}}</small>
+            {{else if eq .Req.Status "Completed"}}
+              <form method="POST" action="/admin/requests/mark-paid" class="inline-form">
+                <input type="hidden" name="id" value="{{.Req.ID}}">
+                <button class="btn btn-teal" type="submit">Mark Paid</button>
+              </form>
+            {{else if or (eq .Req.Status "Rejected") (eq .Req.Status "Cancelled")}}
+              <small>Closed</small>
+            {{end}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-top:0;">Payments Ledger</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Request</th><th>Method</th><th>Sender & TrxID</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {{range .Payments}}
+        <tr>
+          <td class="mono">{{.RequestID}}</td>
+          <td>{{.Method}}</td>
+          <td class="mono">{{.SenderNumber}} / {{.TrxID}}</td>
+          <td class="mono">BDT {{.Amount}}</td>
+          <td>{{.Status}}</td>
+          <td>
+            {{if ne .Status "Paid"}}
+              <form method="POST" action="/admin/payments/confirm">
+                <input type="hidden" name="id" value="{{.ID}}">
+                <button class="btn btn-teal" type="submit">{{t $.Lang "confirm_paid"}}</button>
+              </form>
+            {{end}}
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="grid grid-2">
+  <section class="card">
+    <h2 style="margin-top:0;">Manage Services</h2>
+    <form method="POST" action="/admin/services/add" class="inline-form">
+      <input type="text" name="name_en" placeholder="English name" required style="width:auto;">
+      <input type="text" name="name_bn" placeholder="বাংলা নাম" style="width:auto;">
+      <button class="btn btn-navy" type="submit">Add</button>
+    </form>
+    <ul>
+      {{range .Services}}
+        <li>{{.NameEN}} / {{.NameBN}}
+          <form method="POST" action="/admin/services/delete" style="display:inline;">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="btn btn-outline" style="padding:0.15rem 0.5rem;">Remove</button>
+          </form>
+        </li>
+      {{end}}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0;">Manage Sylhet Areas</h2>
+    <form method="POST" action="/admin/areas/add" class="inline-form">
+      <input type="text" name="name_en" placeholder="Thana (English)" required style="width:auto;">
+      <input type="text" name="name_bn" placeholder="থানা (বাংলা)" style="width:auto;">
+      <button class="btn btn-navy" type="submit">Add</button>
+    </form>
+    <ul>
+      {{range .Areas}}
+        <li>{{.NameEN}} / {{.NameBN}}
+          <form method="POST" action="/admin/areas/delete" style="display:inline;">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="btn btn-outline" style="padding:0.15rem 0.5rem;">Remove</button>
+          </form>
+        </li>
+      {{end}}
+    </ul>
+  </section>
+</div>
+
+<section class="card">
+  <h2 style="margin-top:0;">Manage Users</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name & Phone</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {{range .Users}}
+        <tr>
+          <td><strong>{{.Name}}</strong><br><span class="mono">{{.Phone}}</span></td>
+          <td>{{.Role}}</td>
+          <td>{{if .Blocked}}Blocked{{else}}Active{{end}}{{if eq .Role "worker"}} ({{.ApprovalStatus}}){{end}}</td>
+          <td>
+            <form method="POST" action="/admin/users/block" class="inline-form">
+              <input type="hidden" name="id" value="{{.ID}}">
+              <button class="btn btn-outline" type="submit">{{if .Blocked}}{{t $.Lang "unblock"}}{{else}}{{t $.Lang "block"}}{{end}}</button>
+            </form>
+            <form method="POST" action="/admin/users/delete" class="inline-form">
+              <input type="hidden" name="id" value="{{.ID}}">
+              <button class="btn btn-danger" type="submit">{{t $.Lang "delete"}}</button>
+            </form>
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="grid grid-2">
+  <section class="card">
+    <h2 style="margin-top:0;">All Ratings & Reviews</h2>
+    <ul>
+      {{range .Reviews}}
+        <li><strong>{{.Rating}}/5</strong> — "{{.Comment}}" <small class="mono">({{.RequestID}})</small></li>
+      {{end}}
+    </ul>
+  </section>
+  <section class="card">
+    <h2 style="margin-top:0;">SMS Placeholder Log</h2>
+    <ul>
+      {{range .SMSLogs}}
+        <li><span class="mono">{{.Phone}}</span>: {{.Message}}</li>
+      {{end}}
+    </ul>
+  </section>
+</div>
+{{end}}

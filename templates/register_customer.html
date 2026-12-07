@@ -1,0 +1,21 @@
+{{define "content"}}
+<section class="card" style="max-width:520px; margin: 1.5rem auto;">
+  <h2 style="margin-top:0;">{{t .Lang "signup_customer"}}</h2>
+  {{if .Error}}
+    <div class="form-error">{{.Error}}</div>
+  {{end}}
+  <form method="POST" action="/register/customer">
+    <label>{{t .Lang "name"}}</label>
+    <input type="text" name="name" value="{{.Name}}" required>
+    <label>{{t .Lang "phone"}} (01XXXXXXXXX)</label>
+    <input type="text" name="phone" value="{{.Phone}}" required pattern="01[3-9][0-9]{8}">
+    <label>{{t .Lang "address"}}</label>
+    <input type="text" name="address" value="{{.Address}}" required>
+    <label>{{t .Lang "password"}} (min 6 chars)</label>
+    <input type="password" name="password" required minlength="6">
+    <div style="margin-top:1rem;">
+      <button class="btn btn-primary" type="submit">{{t .Lang "signup_customer"}}</button>
+    </div>
+  </form>
+</section>
+{{end}}
