@@ -141,6 +141,27 @@
       "workHistory": "ijfief",
       "approvalStatus": "approved",
       "available": true
+    },
+    {
+      "id": "usr_f6ebc883db",
+      "role": "worker",
+      "name": "asif",
+      "phone": "01300560791",
+      "address": "jbdfjwq",
+      "passwordHash": "51c7b5007cfe51e736ca921297681057:9ed4863f3b5e47d5a62ddaef865254a0a20eb9b6e7def98639bb0a9aa4dc4ff46de6b53854e89bd7968a9c81990a75a2b427e389cec75fcbe8b64b1ce05e93bf",
+      "blocked": false,
+      "createdAt": "2026-12-07T21:32:03.119Z",
+      "areaId": "area_kotwali",
+      "nidPhoto": "nid_3d1e5ee065fac165.jpg",
+      "profilePhoto": "profile_afb27292c24f2ee8.jpg",
+      "skills": [
+        "svc_electrician",
+        "svc_glass_installer"
+      ],
+      "experienceYears": 2,
+      "workHistory": "dhtgjh",
+      "approvalStatus": "approved",
+      "available": true
     }
   ],
   "sessions": [
@@ -191,6 +212,11 @@
       "id": "svc_glass_installer",
       "nameEn": "Glass Installer",
       "nameBn": "কাচ মিস্ত্রি"
+    },
+    {
+      "id": "house_cleaner",
+      "nameEn": "House Cleaner",
+      "nameBn": "পরিচ্ছন্নতাকর্মী"
     }
   ],
   "areas": [
@@ -455,5 +481,13 @@
       "sentAt": "2026-12-02T06:12:43.788Z"
     }
   ],
-  "adminLogs": []
+  "adminLogs": [
+    {
+      "id": "act_62358097cb",
+      "category": "worker",
+      "action": "Approved Worker NID",
+      "detail": "asif (01300560791) approved for active dispatch.",
+      "createdAt": "2026-12-07T21:32:41.302Z"
+    }
+  ]
 }
